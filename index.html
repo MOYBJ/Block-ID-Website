@@ -270,7 +270,7 @@
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    padding: calc(var(--nav-h) + 72px) 22px 80px;
+    padding: calc(var(--nav-h) + 108px) 22px 80px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -948,6 +948,364 @@
     line-height: 1.55;
   }
 
+  /* ========== Dynamic Island ========== */
+  .island {
+    position: fixed;
+    top: calc(var(--nav-h) + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 120;
+    width: min(360px, calc(100vw - 32px));
+    user-select: none;
+  }
+  .island-surface {
+    background: #1d1d1f;
+    color: #f5f5f7;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transition: width 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+                border-radius 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+                box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .island.expanded .island-surface {
+    border-radius: 28px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35), 0 4px 16px rgba(0, 0, 0, 0.18);
+  }
+  .island-compact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 52px;
+    transition: padding 0.35s ease;
+  }
+  .island.expanded .island-compact {
+    padding: 16px 18px 8px;
+  }
+  .island-icon {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .island-icon.release {
+    background: linear-gradient(145deg, #34c759, #248a3d);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.35);
+  }
+  .island-icon.tip {
+    background: linear-gradient(145deg, #64d2ff, #0071e3);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+  }
+  .island-icon.feature {
+    background: linear-gradient(145deg, #bf5af2, #8944ab);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(191, 90, 242, 0.3);
+  }
+  .island-icon.toast {
+    background: linear-gradient(145deg, #ff9f0a, #c93400);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255, 159, 10, 0.3);
+  }
+  .island-compact-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .island-compact-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .island-compact-text span {
+    display: block;
+    font-size: 11px;
+    color: rgba(245, 245, 247, 0.55);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+  }
+  .island-pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.55);
+    animation: islandPulse 2.2s ease-out infinite;
+  }
+  @keyframes islandPulse {
+    0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.55); }
+    70% { box-shadow: 0 0 0 10px rgba(52, 199, 89, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
+  }
+  .island-chevron {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .island-chevron svg {
+    width: 12px; height: 12px;
+    stroke: #f5f5f7;
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .island.expanded .island-chevron {
+    transform: rotate(180deg);
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .island-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .island.expanded .island-panel {
+    grid-template-rows: 1fr;
+  }
+  .island-panel-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .island-body {
+    padding: 4px 18px 18px;
+  }
+  .island-body p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(245, 245, 247, 0.72);
+    margin: 8px 0 14px;
+  }
+  .island-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .island-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: transform 0.2s, background 0.2s, opacity 0.2s;
+  }
+  .island-btn:active { transform: scale(0.96); }
+  .island-btn.primary {
+    background: var(--blue);
+    color: #fff;
+  }
+  .island-btn.primary:hover { background: var(--blue-hover); }
+  .island-btn.ghost {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f5f5f7;
+  }
+  .island-btn.ghost:hover { background: rgba(255, 255, 255, 0.16); }
+  .island-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 2px 0 2px;
+  }
+  .island-dots button {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 0;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .island-dots button.active {
+    background: #f5f5f7;
+    transform: scale(1.25);
+  }
+  .island-hint {
+    text-align: center;
+    font-size: 10px;
+    color: rgba(245, 245, 247, 0.35);
+    margin-top: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ========== Interactive widgets ========== */
+  .mock-block {
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1),
+                border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .mock-block:hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+  .mock-block:active {
+    transform: scale(0.95);
+  }
+  .mock-block.selected {
+    border-color: var(--blue);
+    box-shadow: 0 4px 16px rgba(0, 113, 227, 0.18);
+    background: #e8f0fe !important;
+  }
+  .mock-cmd .copy-btn {
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, color 0.2s;
+  }
+  .mock-cmd .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .mock-cmd .copy-btn:active {
+    transform: scale(0.94);
+  }
+  .mock-cmd .copy-btn.copied {
+    background: var(--green);
+    color: #fff;
+  }
+  .mode-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mode-pill {
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(245, 245, 247, 0.75);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .mode-pill:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+  }
+  .mode-pill.active {
+    background: var(--cyan);
+    color: #0a2a3a;
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .chip {
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 113, 227, 0.35);
+  }
+  .chip:active { transform: scale(0.95); }
+
+  .count-up {
+    font-variant-numeric: tabular-nums;
+    display: inline-block;
+    min-width: 1.2em;
+  }
+
+  .toast-fly {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(12px);
+    background: #1d1d1f;
+    color: #f5f5f7;
+    padding: 12px 20px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toast-fly.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .toast-fly .check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-size: 11px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+
+  .confetti-wrap {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    overflow: hidden;
+  }
+  .confetti {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: confettiFall 1.1s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translateY(120px) rotate(280deg) scale(0.5); }
+  }
+
+  .playground {
+    margin-top: 10px;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .playground-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 10px;
+  }
+  .playground-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .playground-out {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 10px 12px;
+    border-radius: 10px;
+    word-break: break-all;
+    line-height: 1.55;
+    min-height: 40px;
+  }
+
   /* ========== Reveal animation ========== */
   .reveal {
     opacity: 0;
@@ -972,6 +1330,12 @@
     }
     .hero-float { animation: none; }
     .mock-search .cursor { animation: none; }
+    .island-pulse { animation: none; }
+    .island-surface,
+    .island-panel,
+    .island-chevron { transition: none; }
+    .confetti { animation: none; opacity: 0; }
+    .toast-fly { transition: none; }
   }
 
   /* ========== Responsive ========== */
@@ -986,6 +1350,10 @@
   }
 
   @media (max-width: 720px) {
+    .island {
+      top: calc(var(--nav-h) + 8px);
+      width: min(320px, calc(100vw - 24px));
+    }
     .nav-links {
       display: none;
       position: absolute;
@@ -1010,7 +1378,7 @@
 
     .section { padding: 72px 18px; }
     .hero {
-      padding: calc(var(--nav-h) + 48px) 18px 56px;
+      padding: calc(var(--nav-h) + 88px) 18px 56px;
       min-height: auto;
     }
     .hero-actions { flex-direction: column; align-items: stretch; padding: 0 12px; }
@@ -1051,6 +1419,42 @@
     </button>
   </div>
 </header>
+
+<!-- Dynamic Island：新版本发布 / 通知 -->
+<div class="island" id="dynIsland" role="region" aria-label="动态通知岛">
+  <div class="island-surface" id="islandSurface" tabindex="0" role="button"
+       aria-expanded="false" aria-controls="islandPanel">
+    <div class="island-compact">
+      <div class="island-icon release" id="islandIcon" aria-hidden="true">N</div>
+      <div class="island-compact-text">
+        <strong id="islandTitle">v2.1.5-Release 现已发布</strong>
+        <span id="islandSub">指令集 //command · 点按展开</span>
+      </div>
+      <div class="island-pulse" id="islandPulse" aria-hidden="true"></div>
+      <div class="island-chevron" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg>
+      </div>
+    </div>
+    <div class="island-panel" id="islandPanel">
+      <div class="island-panel-inner">
+        <div class="island-body">
+          <p id="islandBody">把一串 WorldEdit 指令存下来，按设定间隔依次执行。支持 Tab 补全与大选区二次确认。</p>
+          <div class="island-actions">
+            <a class="island-btn primary" id="islandCta" href="changelog.html#v2-1-5">查看更新日志</a>
+            <a class="island-btn ghost" href="#download">去下载</a>
+          </div>
+          <div class="island-dots" id="islandDots" role="tablist" aria-label="通知切换"></div>
+          <div class="island-hint">点击空白处或再次点按收起 · 自动轮播</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-fly" id="toastFly" role="status" aria-live="polite">
+  <span class="check" aria-hidden="true">✓</span>
+  <span id="toastText">已复制到剪贴板</span>
+</div>
 
 <main id="top">
 
@@ -1100,13 +1504,19 @@
         <span>已复制 //set 指令</span>
       </div>
 
-      <div class="mock-panel" role="img" aria-label="Block ID 管理界面示意图：搜索方块、多选 ID、生成 WorldEdit 指令">
+      <div class="mock-panel" role="region" aria-label="Block ID 管理界面互动示意：点选方块，指令实时生成">
         <div class="mock-titlebar">
           <div class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="mock-title">Block ID · 方块管理</div>
+          <div class="mock-title">Block ID · 方块管理 · <span style="color:#0071e3">可点选试试</span></div>
           <div style="width:52px"></div>
         </div>
         <div class="mock-body">
+          <div class="mode-pills" id="modePills" role="group" aria-label="指令模式切换">
+            <button type="button" class="mode-pill active" data-mode="//set">//set</button>
+            <button type="button" class="mode-pill" data-mode="//walls">//walls</button>
+            <button type="button" class="mode-pill" data-mode="//faces">//faces</button>
+            <button type="button" class="mode-pill" data-mode="//overlay">//overlay</button>
+          </div>
           <div class="mock-search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
@@ -1115,36 +1525,47 @@
             <span>石头 · stone · szy · #logs</span>
             <div class="cursor" aria-hidden="true"></div>
           </div>
-          <div class="mock-grid" aria-hidden="true">
-            <div class="mock-block selected" style="background:#e8f0fe">
+          <div class="mock-grid" id="mockGrid" role="group" aria-label="方块多选">
+            <button type="button" class="mock-block selected" data-id="stone" style="background:#e8f0fe" aria-pressed="true">
               <div class="swatch" style="background:#7d7d7d"></div>
               <small>stone</small>
-            </div>
-            <div class="mock-block selected" style="background:#e8f0fe">
+            </button>
+            <button type="button" class="mock-block selected" data-id="andesite[facing=north]" style="background:#e8f0fe" aria-pressed="true">
               <div class="swatch" style="background:#9c9c9c"></div>
               <small>andesite</small>
-            </div>
-            <div class="mock-block" style="background:#f5f5f7">
+            </button>
+            <button type="button" class="mock-block" data-id="oak_log" style="background:#f5f5f7" aria-pressed="false">
               <div class="swatch" style="background:#6b4f3a"></div>
               <small>oak_log</small>
-            </div>
-            <div class="mock-block" style="background:#f5f5f7">
+            </button>
+            <button type="button" class="mock-block" data-id="smooth_stone" style="background:#f5f5f7" aria-pressed="false">
               <div class="swatch" style="background:#8fa8c8"></div>
               <small>smooth_stone</small>
-            </div>
-            <div class="mock-block selected" style="background:#e8f0fe">
+            </button>
+            <button type="button" class="mock-block selected" data-id="diorite" style="background:#e8f0fe" aria-pressed="true">
               <div class="swatch" style="background:#b0b0b0"></div>
               <small>diorite</small>
-            </div>
-            <div class="mock-block" style="background:#f5f5f7">
+            </button>
+            <button type="button" class="mock-block" data-id="sandstone" style="background:#f5f5f7" aria-pressed="false">
               <div class="swatch" style="background:#c4b087"></div>
               <small>sandstone</small>
-            </div>
+            </button>
           </div>
           <div class="mock-cmd">
-            <span class="prefix">//set</span>
-            <span class="code">stone,andesite[facing=north],diorite</span>
-            <span class="copy-btn">复制指令</span>
+            <span class="prefix" id="cmdPrefix">//set</span>
+            <span class="code" id="cmdCode">stone,andesite[facing=north],diorite</span>
+            <button type="button" class="copy-btn" id="copyCmdBtn">复制指令</button>
+          </div>
+          <div class="playground">
+            <div class="playground-label">互动 · 快捷点缀</div>
+            <div class="playground-row" id="quickAdd">
+              <button type="button" class="chip active" data-id="stone">+ 石头</button>
+              <button type="button" class="chip" data-id="deepslate">+ 深板岩</button>
+              <button type="button" class="chip" data-id="oak_planks">+ 橡木板</button>
+              <button type="button" class="chip" data-id="glowstone">+ 萤石</button>
+              <button type="button" class="chip" data-id="quartz_block">+ 石英块</button>
+            </div>
+            <div class="playground-out" id="playgroundOut">//set stone,andesite[facing=north],diorite</div>
           </div>
         </div>
       </div>
@@ -1154,19 +1575,19 @@
   <section class="stats" aria-label="关键数据">
     <div class="stats-grid">
       <div class="stat reveal">
-        <div class="stat-num">1.20.1</div>
+        <div class="stat-num"><span class="count-up" data-target="1.20.1" data-decimal="true">1.20.1</span></div>
         <div class="stat-label">主支持版本 · 全功能</div>
       </div>
       <div class="stat reveal reveal-delay-1">
-        <div class="stat-num">1.19.2</div>
+        <div class="stat-num"><span class="count-up" data-target="1.19.2" data-decimal="true">1.19.2</span></div>
         <div class="stat-label">同步维护 · 核心功能</div>
       </div>
       <div class="stat reveal reveal-delay-2">
-        <div class="stat-num">16</div>
+        <div class="stat-num"><span class="count-up" data-target="16">0</span></div>
         <div class="stat-label">指令集最大队列</div>
       </div>
       <div class="stat reveal reveal-delay-3">
-        <div class="stat-num">50</div>
+        <div class="stat-num"><span class="count-up" data-target="50">0</span></div>
         <div class="stat-label">历史记录条数上限</div>
       </div>
     </div>
@@ -1188,13 +1609,14 @@
           <h3>怎么记得住，就怎么搜</h3>
           <p>中文名、英文 ID、拼音全拼与首字母都能命中。支持多音字展开与 BlockTag 过滤，#planks 一打，木板全家桶直接排开。</p>
           <div class="bento-visual">
-            <div class="chip-row">
-              <span class="chip active">石头</span>
-              <span class="chip active">stone</span>
-              <span class="chip">shítóu</span>
-              <span class="chip">st</span>
-              <span class="chip">#logs</span>
+            <div class="chip-row" id="searchChips" role="group" aria-label="搜索方式点选">
+              <button type="button" class="chip active" data-search="石头">石头</button>
+              <button type="button" class="chip" data-search="stone">stone</button>
+              <button type="button" class="chip" data-search="shítóu">shítóu</button>
+              <button type="button" class="chip" data-search="st">st</button>
+              <button type="button" class="chip" data-search="#logs">#logs</button>
             </div>
+            <div class="playground-out" id="searchHint" style="margin-top:12px">点选任意标签，试试不同的搜法</div>
           </div>
         </article>
 
@@ -1495,7 +1917,9 @@
   var nav = document.getElementById("nav");
   var toggle = document.getElementById("navToggle");
   var links = document.getElementById("navLinks");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Nav ---------- */
   var onScroll = function () {
     if (window.scrollY > 8) nav.classList.add("scrolled");
     else nav.classList.remove("scrolled");
@@ -1518,24 +1942,405 @@
     });
   }
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---------- Reveal ---------- */
   var els = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
     els.forEach(function (el) { el.classList.add("visible"); });
-    return;
+  } else {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    els.forEach(function (el) { io.observe(el); });
   }
-  var io = new IntersectionObserver(
-    function (entries) {
+
+  /* ---------- Toast ---------- */
+  var toastFly = document.getElementById("toastFly");
+  var toastText = document.getElementById("toastText");
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastFly) return;
+    if (toastText) toastText.textContent = msg || "已复制到剪贴板";
+    toastFly.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastFly.classList.remove("show");
+    }, 2200);
+  }
+
+  /* ---------- Confetti burst ---------- */
+  function burstConfetti(x, y) {
+    if (reduce) return;
+    var wrap = document.createElement("div");
+    wrap.className = "confetti-wrap";
+    var colors = ["#0071e3", "#34c759", "#ff9f0a", "#bf5af2", "#64d2ff", "#ffd60a"];
+    for (var i = 0; i < 14; i++) {
+      var c = document.createElement("i");
+      c.className = "confetti";
+      c.style.background = colors[i % colors.length];
+      c.style.left = (x + (Math.random() * 80 - 40)) + "px";
+      c.style.top = (y + (Math.random() * 20 - 10)) + "px";
+      c.style.animationDelay = (Math.random() * 0.12) + "s";
+      wrap.appendChild(c);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(function () { wrap.remove(); }, 1400);
+  }
+
+  /* ---------- Interactive hero panel ---------- */
+  var mode = "//set";
+  var cmdPrefix = document.getElementById("cmdPrefix");
+  var cmdCode = document.getElementById("cmdCode");
+  var playgroundOut = document.getElementById("playgroundOut");
+  var mockGrid = document.getElementById("mockGrid");
+  var quickAdd = document.getElementById("quickAdd");
+  var copyBtn = document.getElementById("copyCmdBtn");
+
+  function selectedIds() {
+    var ids = [];
+    if (!mockGrid) return ids;
+    mockGrid.querySelectorAll(".mock-block").forEach(function (b) {
+      if (b.classList.contains("selected")) ids.push(b.getAttribute("data-id"));
+    });
+    return ids;
+  }
+
+  function refreshCmd() {
+    var ids = selectedIds();
+    var body = ids.length ? ids.join(",") : "（点选方块开始）";
+    var full = mode + " " + body;
+    if (cmdPrefix) cmdPrefix.textContent = mode;
+    if (cmdCode) cmdCode.textContent = body;
+    if (playgroundOut) playgroundOut.textContent = full;
+  }
+
+  if (mockGrid) {
+    mockGrid.addEventListener("click", function (e) {
+      var block = e.target.closest(".mock-block");
+      if (!block) return;
+      var on = block.classList.toggle("selected");
+      block.setAttribute("aria-pressed", on ? "true" : "false");
+      refreshCmd();
+      if (on) {
+        var r = block.getBoundingClientRect();
+        burstConfetti(r.left + r.width / 2, r.top);
+      }
+    });
+  }
+
+  if (quickAdd) {
+    quickAdd.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      var id = chip.getAttribute("data-id");
+      if (!id || !mockGrid) return;
+      var found = mockGrid.querySelector('.mock-block[data-id="' + id + '"]');
+      if (found) {
+        found.classList.add("selected");
+        found.setAttribute("aria-pressed", "true");
+      } else {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mock-block selected";
+        btn.setAttribute("data-id", id);
+        btn.setAttribute("aria-pressed", "true");
+        btn.style.background = "#e8f0fe";
+        var sw = document.createElement("div");
+        sw.className = "swatch";
+        sw.style.background = "#8e8e93";
+        var sm = document.createElement("small");
+        sm.textContent = id;
+        btn.appendChild(sw);
+        btn.appendChild(sm);
+        mockGrid.appendChild(btn);
+      }
+      chip.classList.add("active");
+      refreshCmd();
+      var r = chip.getBoundingClientRect();
+      burstConfetti(r.left + r.width / 2, r.top);
+    });
+  }
+
+  var modePills = document.getElementById("modePills");
+  if (modePills) {
+    modePills.addEventListener("click", function (e) {
+      var pill = e.target.closest(".mode-pill");
+      if (!pill) return;
+      modePills.querySelectorAll(".mode-pill").forEach(function (p) {
+        p.classList.remove("active");
+      });
+      pill.classList.add("active");
+      mode = pill.getAttribute("data-mode") || "//set";
+      refreshCmd();
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = (playgroundOut && playgroundOut.textContent) ||
+        ((cmdPrefix ? cmdPrefix.textContent : "//set") + " " + (cmdCode ? cmdCode.textContent : ""));
+      var done = function () {
+        copyBtn.classList.add("copied");
+        copyBtn.textContent = "已复制 ✓";
+        showToast("指令已复制到剪贴板");
+        burstConfetti(copyBtn.getBoundingClientRect().left, copyBtn.getBoundingClientRect().top);
+        setTimeout(function () {
+          copyBtn.classList.remove("copied");
+          copyBtn.textContent = "复制指令";
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          showToast("复制失败，请手动选择文本");
+        });
+      } else {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          done();
+        } catch (err) {
+          showToast("复制失败，请手动选择文本");
+        }
+      }
+    });
+  }
+
+  refreshCmd();
+
+  /* ---------- Search chips ---------- */
+  var searchChips = document.getElementById("searchChips");
+  var searchHint = document.getElementById("searchHint");
+  if (searchChips) {
+    searchChips.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      searchChips.querySelectorAll(".chip").forEach(function (c) {
+        c.classList.remove("active");
+      });
+      chip.classList.add("active");
+      var q = chip.getAttribute("data-search") || "";
+      if (searchHint) {
+        var map = {
+          "石头": "中文名直搜，支持多音字与容错",
+          "stone": "英文 ID 不区分大小写",
+          "shítóu": "拼音全拼也可以",
+          "st": "拼音首字母模糊命中",
+          "#logs": "BlockTag 标签过滤，模组方块同样适用"
+        };
+        searchHint.textContent = map[q] || ("搜索：" + q);
+      }
+    });
+  }
+
+  /* ---------- Count-up stats ---------- */
+  function animateCount(el) {
+    var raw = el.getAttribute("data-target") || el.textContent;
+    if (el.getAttribute("data-decimal") === "true") {
+      el.textContent = raw;
+      return;
+    }
+    var target = parseFloat(raw);
+    if (isNaN(target) || reduce) {
+      el.textContent = raw;
+      return;
+    }
+    var start = 0;
+    var dur = 900;
+    var t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(start + (target - start) * eased));
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = raw;
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll(".count-up");
+  if ("IntersectionObserver" in window && !reduce) {
+    var cio = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          io.unobserve(entry.target);
+          animateCount(entry.target);
+          cio.unobserve(entry.target);
         }
       });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  /* ---------- Dynamic Island ---------- */
+  var notifications = [
+    {
+      kind: "release",
+      icon: "N",
+      title: "v2.1.5-Release 现已发布",
+      sub: "指令集 //command · 点按展开",
+      body: "把一串 WorldEdit 指令存下来，按设定间隔依次执行。支持 Tab 补全与大选区二次确认。",
+      cta: "查看更新日志",
+      href: "changelog.html#v2-1-5"
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-  );
-  els.forEach(function (el) { io.observe(el); });
+    {
+      kind: "tip",
+      icon: "T",
+      title: "上手小提示",
+      sub: "G 打开界面 · C 复制 ID",
+      body: "游戏中按 G 呼出 Block ID 管理界面；按 C 一键复制手持方块 ID。无需配置向导。",
+      cta: "快速上手",
+      href: "#quickstart"
+    },
+    {
+      kind: "feature",
+      icon: "F",
+      title: "智能搜索 · 多音字也认",
+      sub: "中文 / 拼音 / #标签",
+      body: "闪长岩可搜 shanchangyan，也能搜 szy。输入 #planks 直接按 BlockTag 过滤。",
+      cta: "看看功能",
+      href: "#features"
+    },
+    {
+      kind: "toast",
+      icon: "W",
+      title: "WorldEdit 可选软依赖",
+      sub: "不装也能完整使用",
+      body: "安装 WorldEdit 后生成的指令可直接粘贴执行；未安装时同样复制到剪贴板，功能不受影响。",
+      cta: "兼容规格",
+      href: "#specs"
+    }
+  ];
+
+  var island = document.getElementById("dynIsland");
+  var islandSurface = document.getElementById("islandSurface");
+  var islandIcon = document.getElementById("islandIcon");
+  var islandTitle = document.getElementById("islandTitle");
+  var islandSub = document.getElementById("islandSub");
+  var islandBody = document.getElementById("islandBody");
+  var islandCta = document.getElementById("islandCta");
+  var islandDots = document.getElementById("islandDots");
+  var islandPulse = document.getElementById("islandPulse");
+  var idx = 0;
+  var autoTimer = null;
+  var expanded = false;
+
+  function renderIsland() {
+    var n = notifications[idx];
+    if (!n) return;
+    if (islandIcon) {
+      islandIcon.className = "island-icon " + n.kind;
+      islandIcon.textContent = n.icon;
+    }
+    if (islandTitle) islandTitle.textContent = n.title;
+    if (islandSub) islandSub.textContent = n.sub;
+    if (islandBody) islandBody.textContent = n.body;
+    if (islandCta) {
+      islandCta.textContent = n.cta;
+      islandCta.setAttribute("href", n.href);
+    }
+    if (islandDots) {
+      islandDots.querySelectorAll("button").forEach(function (d, i) {
+        d.classList.toggle("active", i === idx);
+        d.setAttribute("aria-selected", i === idx ? "true" : "false");
+      });
+    }
+    if (islandPulse) {
+      islandPulse.style.display = n.kind === "release" ? "" : "none";
+    }
+  }
+
+  function buildDots() {
+    if (!islandDots) return;
+    islandDots.innerHTML = "";
+    notifications.forEach(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-label", "通知 " + (i + 1));
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        idx = i;
+        renderIsland();
+        restartAuto();
+      });
+      islandDots.appendChild(b);
+    });
+  }
+
+  function nextNotice() {
+    idx = (idx + 1) % notifications.length;
+    renderIsland();
+  }
+
+  function restartAuto() {
+    clearInterval(autoTimer);
+    if (!reduce) autoTimer = setInterval(nextNotice, 7000);
+  }
+
+  function setIslandOpen(open) {
+    expanded = open;
+    if (!island) return;
+    island.classList.toggle("expanded", open);
+    if (islandSurface) islandSurface.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  if (islandSurface) {
+    islandSurface.addEventListener("click", function (e) {
+      if (e.target.closest(".island-btn") || e.target.closest(".island-dots")) return;
+      setIslandOpen(!expanded);
+      restartAuto();
+    });
+    islandSurface.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setIslandOpen(!expanded);
+        restartAuto();
+      } else if (e.key === "Escape") {
+        setIslandOpen(false);
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!expanded) return;
+      if (island && !island.contains(e.target)) setIslandOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && expanded) setIslandOpen(false);
+    });
+    // hover pauses autoplay
+    islandSurface.addEventListener("mouseenter", function () {
+      clearInterval(autoTimer);
+    });
+    islandSurface.addEventListener("mouseleave", function () {
+      restartAuto();
+    });
+  }
+
+  buildDots();
+  renderIsland();
+  restartAuto();
+
+  // island CTA / buttons close island after click
+  if (island) {
+    island.querySelectorAll(".island-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setIslandOpen(false);
+      });
+    });
+  }
 })();
 </script>
 
