@@ -270,7 +270,7 @@
   .hero {
     min-height: 100vh;
     min-height: 100dvh;
-    padding: calc(var(--nav-h) + 108px) 22px 80px;
+    padding: calc(var(--nav-h) + 72px) 22px 80px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -948,72 +948,83 @@
     line-height: 1.55;
   }
 
-  /* ========== Dynamic Island ========== */
+  /* ========== Dynamic Island（苹果紧凑胶囊） ========== */
   .island {
     position: fixed;
-    top: calc(var(--nav-h) + 10px);
+    top: calc(var(--nav-h) + 8px);
     left: 50%;
     transform: translateX(-50%);
     z-index: 120;
-    width: min(360px, calc(100vw - 32px));
+    width: auto;
+    max-width: calc(100vw - 24px);
     user-select: none;
   }
   .island-surface {
-    background: #1d1d1f;
+    background: #000;
     color: #f5f5f7;
-    border-radius: 22px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
+    border-radius: 19px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.18);
     overflow: hidden;
-    transition: width 0.45s cubic-bezier(0.32, 0.72, 0, 1),
-                border-radius 0.45s cubic-bezier(0.32, 0.72, 0, 1),
-                box-shadow 0.3s ease;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    width: max-content;
+    max-width: 100%;
+    transition: width 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                border-radius 0.48s cubic-bezier(0.32, 0.72, 0, 1),
+                box-shadow 0.35s ease;
   }
   .island.expanded .island-surface {
-    border-radius: 28px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35), 0 4px 16px rgba(0, 0, 0, 0.18);
+    width: min(320px, calc(100vw - 24px));
+    border-radius: 24px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.32), 0 2px 10px rgba(0, 0, 0, 0.16);
   }
   .island-compact {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    min-height: 52px;
-    transition: padding 0.35s ease;
+    gap: 8px;
+    padding: 8px 12px 8px 10px;
+    min-height: 36px;
+    height: 36px;
+    transition: height 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+                padding 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+                gap 0.35s ease;
   }
   .island.expanded .island-compact {
-    padding: 16px 18px 8px;
+    height: 44px;
+    padding: 12px 16px 10px;
+    gap: 10px;
   }
   .island-icon {
-    width: 32px; height: 32px;
-    border-radius: 10px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    font-size: 14px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: -0.02em;
+    transition: width 0.35s ease, height 0.35s ease, font-size 0.35s ease;
+  }
+  .island.expanded .island-icon {
+    width: 24px; height: 24px;
+    font-size: 11px;
+    border-radius: 8px;
   }
   .island-icon.release {
     background: linear-gradient(145deg, #34c759, #248a3d);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.35);
   }
   .island-icon.tip {
     background: linear-gradient(145deg, #64d2ff, #0071e3);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
   }
   .island-icon.feature {
     background: linear-gradient(145deg, #bf5af2, #8944ab);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(191, 90, 242, 0.3);
   }
   .island-icon.toast {
     background: linear-gradient(145deg, #ff9f0a, #c93400);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(255, 159, 10, 0.3);
   }
   .island-compact-text {
     flex: 1;
@@ -1021,15 +1032,22 @@
   }
   .island-compact-text strong {
     display: block;
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 600;
     letter-spacing: -0.01em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    max-width: 148px;
+    line-height: 1.25;
+    transition: font-size 0.35s ease, max-width 0.4s ease;
+  }
+  .island.expanded .island-compact-text strong {
+    font-size: 13px;
+    max-width: 230px;
   }
   .island-compact-text span {
-    display: block;
+    display: none;
     font-size: 11px;
     color: rgba(245, 245, 247, 0.55);
     white-space: nowrap;
@@ -1037,44 +1055,52 @@
     text-overflow: ellipsis;
     margin-top: 1px;
   }
+  .island.expanded .island-compact-text span {
+    display: block;
+  }
   .island-pulse {
-    width: 8px; height: 8px;
+    width: 6px; height: 6px;
     border-radius: 50%;
     background: var(--green);
     flex-shrink: 0;
-    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.55);
-    animation: islandPulse 2.2s ease-out infinite;
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.5);
+    animation: islandPulse 2.4s ease-out infinite;
+  }
+  .island.expanded .island-pulse {
+    width: 7px; height: 7px;
   }
   @keyframes islandPulse {
-    0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.55); }
-    70% { box-shadow: 0 0 0 10px rgba(52, 199, 89, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(52, 199, 89, 0); }
     100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
   }
   .island-chevron {
-    width: 22px; height: 22px;
+    display: none;
+    width: 18px; height: 18px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.1);
-    display: grid;
     place-items: center;
     flex-shrink: 0;
     transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
   }
+  .island.expanded .island-chevron {
+    display: grid;
+  }
   .island-chevron svg {
-    width: 12px; height: 12px;
+    width: 10px; height: 10px;
     stroke: #f5f5f7;
-    stroke-width: 2.2;
+    stroke-width: 2.4;
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
   .island.expanded .island-chevron {
     transform: rotate(180deg);
-    background: rgba(255, 255, 255, 0.14);
   }
   .island-panel {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+    transition: grid-template-rows 0.45s cubic-bezier(0.32, 0.72, 0, 1);
   }
   .island.expanded .island-panel {
     grid-template-rows: 1fr;
@@ -1084,13 +1110,13 @@
     min-height: 0;
   }
   .island-body {
-    padding: 4px 18px 18px;
+    padding: 2px 14px 14px;
   }
   .island-body p {
-    font-size: 13px;
-    line-height: 1.55;
-    color: rgba(245, 245, 247, 0.72);
-    margin: 8px 0 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(245, 245, 247, 0.68);
+    margin: 6px 0 12px;
   }
   .island-actions {
     display: flex;
@@ -1100,12 +1126,12 @@
   .island-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 9px 16px;
+    gap: 5px;
+    padding: 7px 13px;
     border-radius: var(--radius-pill);
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 500;
-    transition: transform 0.2s, background 0.2s, opacity 0.2s;
+    transition: transform 0.2s, background 0.2s;
   }
   .island-btn:active { transform: scale(0.96); }
   .island-btn.primary {
@@ -1121,11 +1147,11 @@
   .island-dots {
     display: flex;
     justify-content: center;
-    gap: 6px;
-    padding: 2px 0 2px;
+    gap: 5px;
+    padding: 10px 0 2px;
   }
   .island-dots button {
-    width: 6px; height: 6px;
+    width: 5px; height: 5px;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.22);
     padding: 0;
@@ -1133,14 +1159,18 @@
   }
   .island-dots button.active {
     background: #f5f5f7;
-    transform: scale(1.25);
+    transform: scale(1.3);
   }
   .island-hint {
+    display: none;
     text-align: center;
-    font-size: 10px;
-    color: rgba(245, 245, 247, 0.35);
-    margin-top: 10px;
+    font-size: 9.5px;
+    color: rgba(245, 245, 247, 0.32);
+    margin-top: 8px;
     letter-spacing: 0.02em;
+  }
+  .island.expanded .island-hint {
+    display: block;
   }
 
   /* ========== Interactive widgets ========== */
@@ -1351,8 +1381,10 @@
 
   @media (max-width: 720px) {
     .island {
-      top: calc(var(--nav-h) + 8px);
-      width: min(320px, calc(100vw - 24px));
+      top: calc(var(--nav-h) + 6px);
+    }
+    .island.expanded .island-surface {
+      width: min(300px, calc(100vw - 20px));
     }
     .nav-links {
       display: none;
@@ -1378,7 +1410,7 @@
 
     .section { padding: 72px 18px; }
     .hero {
-      padding: calc(var(--nav-h) + 88px) 18px 56px;
+      padding: calc(var(--nav-h) + 56px) 18px 56px;
       min-height: auto;
     }
     .hero-actions { flex-direction: column; align-items: stretch; padding: 0 12px; }
@@ -1427,8 +1459,8 @@
     <div class="island-compact">
       <div class="island-icon release" id="islandIcon" aria-hidden="true">N</div>
       <div class="island-compact-text">
-        <strong id="islandTitle">v2.1.5-Release 现已发布</strong>
-        <span id="islandSub">指令集 //command · 点按展开</span>
+        <strong id="islandTitle">v2.1.5 已发布</strong>
+        <span id="islandSub">指令集 //command</span>
       </div>
       <div class="island-pulse" id="islandPulse" aria-hidden="true"></div>
       <div class="island-chevron" aria-hidden="true">
@@ -2190,8 +2222,8 @@
     {
       kind: "release",
       icon: "N",
-      title: "v2.1.5-Release 现已发布",
-      sub: "指令集 //command · 点按展开",
+      title: "v2.1.5 已发布",
+      sub: "指令集 //command",
       body: "把一串 WorldEdit 指令存下来，按设定间隔依次执行。支持 Tab 补全与大选区二次确认。",
       cta: "查看更新日志",
       href: "changelog.html#v2-1-5"
@@ -2199,8 +2231,8 @@
     {
       kind: "tip",
       icon: "T",
-      title: "上手小提示",
-      sub: "G 打开界面 · C 复制 ID",
+      title: "G 界面 · C 复制",
+      sub: "上手小提示",
       body: "游戏中按 G 呼出 Block ID 管理界面；按 C 一键复制手持方块 ID。无需配置向导。",
       cta: "快速上手",
       href: "#quickstart"
@@ -2208,8 +2240,8 @@
     {
       kind: "feature",
       icon: "F",
-      title: "智能搜索 · 多音字也认",
-      sub: "中文 / 拼音 / #标签",
+      title: "拼音 / 标签可搜",
+      sub: "智能搜索",
       body: "闪长岩可搜 shanchangyan，也能搜 szy。输入 #planks 直接按 BlockTag 过滤。",
       cta: "看看功能",
       href: "#features"
@@ -2217,8 +2249,8 @@
     {
       kind: "toast",
       icon: "W",
-      title: "WorldEdit 可选软依赖",
-      sub: "不装也能完整使用",
+      title: "WorldEdit 可选",
+      sub: "软依赖",
       body: "安装 WorldEdit 后生成的指令可直接粘贴执行；未安装时同样复制到剪贴板，功能不受影响。",
       cta: "兼容规格",
       href: "#specs"
