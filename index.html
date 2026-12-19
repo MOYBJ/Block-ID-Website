@@ -962,7 +962,7 @@
   .island-surface {
     background: #000;
     color: #f5f5f7;
-    border-radius: 19px;
+    border-radius: 17px;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.18);
     overflow: hidden;
     cursor: pointer;
@@ -974,33 +974,33 @@
                 box-shadow 0.35s ease;
   }
   .island.expanded .island-surface {
-    width: min(320px, calc(100vw - 24px));
-    border-radius: 24px;
+    width: min(300px, calc(100vw - 24px));
+    border-radius: 22px;
     box-shadow: 0 20px 56px rgba(0, 0, 0, 0.32), 0 2px 10px rgba(0, 0, 0, 0.16);
   }
   .island-compact {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 12px 8px 10px;
-    min-height: 36px;
-    height: 36px;
+    gap: 6px;
+    padding: 6px 10px 6px 8px;
+    min-height: 32px;
+    height: 32px;
     transition: height 0.4s cubic-bezier(0.32, 0.72, 0, 1),
                 padding 0.4s cubic-bezier(0.32, 0.72, 0, 1),
                 gap 0.35s ease;
   }
   .island.expanded .island-compact {
-    height: 44px;
-    padding: 12px 16px 10px;
+    height: 42px;
+    padding: 12px 14px 10px;
     gap: 10px;
   }
   .island-icon {
-    width: 18px; height: 18px;
+    width: 14px; height: 14px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    font-size: 9px;
+    font-size: 7.5px;
     font-weight: 700;
     letter-spacing: -0.02em;
     transition: width 0.35s ease, height 0.35s ease, font-size 0.35s ease;
@@ -1032,19 +1032,19 @@
   }
   .island-compact-text strong {
     display: block;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 148px;
+    max-width: 108px;
     line-height: 1.25;
     transition: font-size 0.35s ease, max-width 0.4s ease;
   }
   .island.expanded .island-compact-text strong {
     font-size: 13px;
-    max-width: 230px;
+    max-width: 220px;
   }
   .island-compact-text span {
     display: none;
@@ -1059,7 +1059,7 @@
     display: block;
   }
   .island-pulse {
-    width: 6px; height: 6px;
+    width: 5px; height: 5px;
     border-radius: 50%;
     background: var(--green);
     flex-shrink: 0;
@@ -1073,6 +1073,53 @@
     0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.5); }
     70% { box-shadow: 0 0 0 8px rgba(52, 199, 89, 0); }
     100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
+  }
+
+  /* 轮播切换：胶囊形变 + 文案滑入 + 图标弹跳 */
+  .island.switching .island-surface {
+    animation: islandMorph 0.58s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @keyframes islandMorph {
+    0% { transform: scale(1, 1); }
+    28% { transform: scale(1.12, 1.22); }
+    62% { transform: scale(0.97, 0.92); }
+    100% { transform: scale(1, 1); }
+  }
+  .island.switching .island-compact-text strong,
+  .island.switching .island-compact-text span,
+  .island.switching .island-body p {
+    animation: islandTextIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes islandTextIn {
+    0% {
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+      filter: blur(2px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+  .island.switching .island-icon {
+    animation: islandIconPop 0.5s cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+  @keyframes islandIconPop {
+    0% { transform: scale(0.4) rotate(-20deg); opacity: 0.3; }
+    60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .island.switching .island-pulse {
+    animation: islandPulseFlash 0.55s ease-out;
+  }
+  @keyframes islandPulseFlash {
+    0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.75); transform: scale(1); }
+    45% { box-shadow: 0 0 0 12px rgba(52, 199, 89, 0); transform: scale(1.45); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); transform: scale(1); }
+  }
+  .island.switching .island-btn.primary {
+    animation: islandTextIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
   }
   .island-chevron {
     display: none;
@@ -1364,6 +1411,13 @@
     .island-surface,
     .island-panel,
     .island-chevron { transition: none; }
+    .island.switching .island-surface,
+    .island.switching .island-compact-text strong,
+    .island.switching .island-compact-text span,
+    .island.switching .island-body p,
+    .island.switching .island-icon,
+    .island.switching .island-pulse,
+    .island.switching .island-btn.primary { animation: none; }
     .confetti { animation: none; opacity: 0; }
     .toast-fly { transition: none; }
   }
@@ -1384,7 +1438,7 @@
       top: calc(var(--nav-h) + 6px);
     }
     .island.expanded .island-surface {
-      width: min(300px, calc(100vw - 20px));
+      width: min(280px, calc(100vw - 20px));
     }
     .nav-links {
       display: none;
@@ -2270,7 +2324,7 @@
   var autoTimer = null;
   var expanded = false;
 
-  function renderIsland() {
+  function renderIsland(animate) {
     var n = notifications[idx];
     if (!n) return;
     if (islandIcon) {
@@ -2293,6 +2347,15 @@
     if (islandPulse) {
       islandPulse.style.display = n.kind === "release" ? "" : "none";
     }
+    if (animate && island && !reduce) {
+      island.classList.remove("switching");
+      // 重排以重放动画
+      void island.offsetWidth;
+      island.classList.add("switching");
+      setTimeout(function () {
+        island.classList.remove("switching");
+      }, 620);
+    }
   }
 
   function buildDots() {
@@ -2306,7 +2369,7 @@
       b.addEventListener("click", function (e) {
         e.stopPropagation();
         idx = i;
-        renderIsland();
+        renderIsland(true);
         restartAuto();
       });
       islandDots.appendChild(b);
@@ -2315,7 +2378,7 @@
 
   function nextNotice() {
     idx = (idx + 1) % notifications.length;
-    renderIsland();
+    renderIsland(true);
   }
 
   function restartAuto() {
@@ -2362,7 +2425,7 @@
   }
 
   buildDots();
-  renderIsland();
+  renderIsland(false);
   restartAuto();
 
   // island CTA / buttons close island after click
