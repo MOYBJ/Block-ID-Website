@@ -1075,18 +1075,8 @@
     100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
   }
 
-  /* 轮播切换：胶囊形变 + 文案滑入 + 图标弹跳 */
-  .island.switching .island-surface {
-    animation: islandMorph 0.58s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  @keyframes islandMorph {
-    0% { transform: scale(1, 1); }
-    28% { transform: scale(1.12, 1.22); }
-    62% { transform: scale(0.97, 0.92); }
-    100% { transform: scale(1, 1); }
-  }
-  .island.switching .island-compact-text strong,
-  .island.switching .island-compact-text span,
+  /* ===== 轮播动效三风格 ===== */
+  /* 通用：切换时短暂 switching */
   .island.switching .island-body p {
     animation: islandTextIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -1102,7 +1092,22 @@
       filter: blur(0);
     }
   }
-  .island.switching .island-icon {
+
+  /* A 弹性形变：鼓一下 + 上滑文案 + 图标回弹 */
+  .island.fx-a.switching .island-surface {
+    animation: islandMorph 0.58s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @keyframes islandMorph {
+    0% { transform: scale(1, 1); }
+    28% { transform: scale(1.12, 1.22); }
+    62% { transform: scale(0.97, 0.92); }
+    100% { transform: scale(1, 1); }
+  }
+  .island.fx-a.switching .island-compact-text strong,
+  .island.fx-a.switching .island-compact-text span {
+    animation: islandTextIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .island.fx-a.switching .island-icon {
     animation: islandIconPop 0.5s cubic-bezier(0.34, 1.45, 0.64, 1);
   }
   @keyframes islandIconPop {
@@ -1110,7 +1115,7 @@
     60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
     100% { transform: scale(1) rotate(0deg); opacity: 1; }
   }
-  .island.switching .island-pulse {
+  .island.fx-a.switching .island-pulse {
     animation: islandPulseFlash 0.55s ease-out;
   }
   @keyframes islandPulseFlash {
@@ -1118,8 +1123,161 @@
     45% { box-shadow: 0 0 0 12px rgba(52, 199, 89, 0); transform: scale(1.45); }
     100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); transform: scale(1); }
   }
-  .island.switching .island-btn.primary {
+  .island.fx-a.switching .island-btn.primary {
     animation: islandTextIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  }
+
+  /* B 流体横向：文案横移 + 模糊消散 + 高光扫过 */
+  .island.fx-b.switching .island-surface {
+    animation: islandFlow 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes islandFlow {
+    0% { transform: scaleX(1) scaleY(1); }
+    35% { transform: scaleX(1.18) scaleY(1.06); }
+    70% { transform: scaleX(0.97) scaleY(1); }
+    100% { transform: scaleX(1) scaleY(1); }
+  }
+  .island.fx-b .island-surface {
+    position: relative;
+  }
+  .island.fx-b .island-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.28) 45%,
+      rgba(100, 210, 255, 0.18) 55%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  .island.fx-b.switching .island-surface::after {
+    animation: islandSweep 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes islandSweep {
+    0% { transform: translateX(-120%); opacity: 0; }
+    25% { opacity: 1; }
+    100% { transform: translateX(120%); opacity: 0; }
+  }
+  .island.fx-b.switching .island-compact-text strong {
+    animation: islandSlideL 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .island.fx-b.switching .island-compact-text span {
+    animation: islandSlideL 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+  @keyframes islandSlideL {
+    0% {
+      opacity: 0;
+      transform: translateX(18px);
+      filter: blur(3px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+      filter: blur(0);
+    }
+  }
+  .island.fx-b.switching .island-icon {
+    animation: islandIconSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes islandIconSlide {
+    0% { transform: translateX(-10px) scale(0.7); opacity: 0.2; }
+    100% { transform: translateX(0) scale(1); opacity: 1; }
+  }
+  .island.fx-b.switching .island-btn.primary {
+    animation: islandSlideL 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  /* C 压缩闪切：纵向夹紧 + 边缘流光 + 闪白 */
+  .island.fx-c.switching .island-surface {
+    animation: islandSnap 0.52s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @keyframes islandSnap {
+    0% { transform: scaleY(1) scaleX(1); filter: brightness(1); }
+    30% {
+      transform: scaleY(0.72) scaleX(1.16);
+      filter: brightness(1.55);
+    }
+    58% {
+      transform: scaleY(1.18) scaleX(0.96);
+      filter: brightness(1.15);
+    }
+    100% { transform: scaleY(1) scaleX(1); filter: brightness(1); }
+  }
+  .island.fx-c.switching .island-compact-text strong,
+  .island.fx-c.switching .island-compact-text span {
+    animation: islandSnapText 0.4s steps(2, end) 0.08s both;
+  }
+  @keyframes islandSnapText {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    51% { opacity: 0.35; }
+    100% { opacity: 1; }
+  }
+  .island.fx-c.switching .island-icon {
+    animation: islandIconFlash 0.42s ease-out;
+  }
+  @keyframes islandIconFlash {
+    0% { transform: scale(1.6); filter: brightness(2); opacity: 0.5; }
+    40% { transform: scale(0.85); filter: brightness(1); opacity: 1; }
+    100% { transform: scale(1); filter: brightness(1); opacity: 1; }
+  }
+  .island.fx-c .island-surface {
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.22),
+      0 1px 3px rgba(0, 0, 0, 0.18);
+  }
+  .island.fx-c.switching .island-surface {
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.22),
+      0 0 0 1px rgba(100, 210, 255, 0.55),
+      0 0 24px rgba(0, 113, 227, 0.35);
+  }
+  .island.fx-c.switching .island-pulse {
+    animation: islandPulseFlash 0.5s ease-out;
+  }
+  .island.fx-c.switching .island-btn.primary {
+    animation: islandSnapText 0.36s steps(2, end) 0.12s both;
+  }
+
+  /* 动效风格选择器 */
+  .fx-picker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .fx-picker-label {
+    font-size: 10px;
+    color: rgba(245, 245, 247, 0.4);
+    letter-spacing: 0.04em;
+    margin-right: 2px;
+  }
+  .fx-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: rgba(245, 245, 247, 0.7);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid transparent;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .fx-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+  .fx-btn:active { transform: scale(0.95); }
+  .fx-btn.active {
+    background: rgba(0, 113, 227, 0.35);
+    color: #fff;
+    border-color: rgba(100, 210, 255, 0.55);
   }
   .island-chevron {
     display: none;
@@ -1418,6 +1576,7 @@
     .island.switching .island-icon,
     .island.switching .island-pulse,
     .island.switching .island-btn.primary { animation: none; }
+    .island.fx-b .island-surface::after { display: none; }
     .confetti { animation: none; opacity: 0; }
     .toast-fly { transition: none; }
   }
@@ -1507,7 +1666,7 @@
 </header>
 
 <!-- Dynamic Island：新版本发布 / 通知 -->
-<div class="island" id="dynIsland" role="region" aria-label="动态通知岛">
+<div class="island fx-a" id="dynIsland" role="region" aria-label="动态通知岛">
   <div class="island-surface" id="islandSurface" tabindex="0" role="button"
        aria-expanded="false" aria-controls="islandPanel">
     <div class="island-compact">
@@ -1530,6 +1689,13 @@
             <a class="island-btn ghost" href="#download">去下载</a>
           </div>
           <div class="island-dots" id="islandDots" role="tablist" aria-label="通知切换"></div>
+          <div class="fx-picker" id="fxPicker" role="group" aria-label="轮播动效风格">
+            <span class="fx-picker-label">动效</span>
+            <button type="button" class="fx-btn active" data-fx="a">A 弹性</button>
+            <button type="button" class="fx-btn" data-fx="b">B 流体</button>
+            <button type="button" class="fx-btn" data-fx="c">C 闪切</button>
+            <button type="button" class="fx-btn" id="fxPreview" title="立即播一次当前动效">试一下</button>
+          </div>
           <div class="island-hint">点击空白处或再次点按收起 · 自动轮播</div>
         </div>
       </div>
@@ -2354,8 +2520,43 @@
       island.classList.add("switching");
       setTimeout(function () {
         island.classList.remove("switching");
-      }, 620);
+      }, 700);
     }
+  }
+
+  /* 动效风格 A/B/C */
+  var fxPicker = document.getElementById("fxPicker");
+  var fxPreview = document.getElementById("fxPreview");
+  function setFx(fx) {
+    if (!island) return;
+    if (fx !== "a" && fx !== "b" && fx !== "c") fx = "a";
+    island.classList.remove("fx-a", "fx-b", "fx-c");
+    island.classList.add("fx-" + fx);
+    if (fxPicker) {
+      fxPicker.querySelectorAll(".fx-btn[data-fx]").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-fx") === fx);
+      });
+    }
+    try { localStorage.setItem("blockid.island.fx", fx); } catch (e) {}
+  }
+  var savedFx = "a";
+  try { savedFx = localStorage.getItem("blockid.island.fx") || "a"; } catch (e) {}
+  setFx(savedFx);
+
+  if (fxPicker) {
+    fxPicker.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var btn = e.target.closest(".fx-btn");
+      if (!btn) return;
+      if (btn.id === "fxPreview") {
+        renderIsland(true);
+        return;
+      }
+      var fx = btn.getAttribute("data-fx");
+      if (!fx) return;
+      setFx(fx);
+      renderIsland(true);
+    });
   }
 
   function buildDots() {
@@ -2395,7 +2596,7 @@
 
   if (islandSurface) {
     islandSurface.addEventListener("click", function (e) {
-      if (e.target.closest(".island-btn") || e.target.closest(".island-dots")) return;
+      if (e.target.closest(".island-btn") || e.target.closest(".island-dots") || e.target.closest(".fx-picker")) return;
       setIslandOpen(!expanded);
       restartAuto();
     });
