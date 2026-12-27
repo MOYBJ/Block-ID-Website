@@ -998,6 +998,7 @@ html[data-theme-source="dark"] .ico-dark { display: block; }
         <a href="index.html#specs">兼容规格</a>
         <a href="index.html#download">下载</a>
         <a href="changelog.html">更新日志</a>
+        <a href="index.html#feedback">反馈</a>
         <a href="https://modrinth.com/mod/block_id" target="_blank" rel="noopener noreferrer">Modrinth <span class="ext" aria-hidden="true">↗</span><span class="sr-only">（外部链接，新窗口打开）</span></a>
         <a href="https://www.curseforge.com/minecraft/mc-mods/block-id" target="_blank" rel="noopener noreferrer">CurseForge <span class="ext" aria-hidden="true">↗</span><span class="sr-only">（外部链接，新窗口打开）</span></a>
         <a href="https://github.com/MOYBJ/Block_ID" target="_blank" rel="noopener noreferrer">GitHub 源码 <span class="ext" aria-hidden="true">↗</span><span class="sr-only">（外部链接，新窗口打开）</span></a>
@@ -1134,6 +1135,37 @@ html[data-theme-source="dark"] .ico-dark { display: block; }
     }, { rootMargin: '-96px 0px -68% 0px', threshold: 0 });
     revItems.forEach(function (it) { spy.observe(it); });
   }
+})();
+</script>
+<script>
+/* 站点统计接口（Cloudflare Worker）。与首页共用同一个地址；留空 = 不统计 */
+window.BLOCKID_API = '';
+</script>
+<script>
+/* 匿名页面访问计数：只发页面标识，不发个人数据 */
+(function () {
+  'use strict';
+  var API = window.BLOCKID_API;
+  if (!API) return;
+  if (navigator.doNotTrack === '1') return;
+
+  var PAGE = 'changelog';
+  var seen = false;
+  try {
+    seen = sessionStorage.getItem('blockid.pv.' + PAGE) === '1';
+    if (!seen) sessionStorage.setItem('blockid.pv.' + PAGE, '1');
+  } catch (e) {}
+  if (seen) return;
+
+  try {
+    fetch(API + '/api/stats', {
+      method: 'POST',
+      mode: 'cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'page_view', key: PAGE })
+    }).catch(function () {});
+  } catch (e) {}
 })();
 </script>
 </body>
